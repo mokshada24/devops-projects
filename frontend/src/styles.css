@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  background: #f4f7fb;
+  color: #222;
+}
+
+input, textarea, button {
+  font: inherit;
+}

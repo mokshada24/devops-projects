@@ -1,0 +1,31 @@
+<div style="max-width: 480px; margin: 2rem auto; font-family: Arial, sans-serif;">
+  <h2>Submit Your Details</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div style="margin-bottom: 1rem;">
+      <label for="name">Name</label><br />
+      <input id="name" formControlName="name" type="text" style="width: 100%; padding: 0.5rem;" />
+      <div *ngIf="form.get('name')?.touched && form.get('name')?.invalid" style="color: red; font-size: 0.9rem;">
+        Name is required.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="email">Email</label><br />
+      <input id="email" formControlName="email" type="email" style="width: 100%; padding: 0.5rem;" />
+      <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" style="color: red; font-size: 0.9rem;">
+        Enter a valid email.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="message">Message</label><br />
+      <textarea id="message" formControlName="message" rows="4" style="width: 100%; padding: 0.5rem;"></textarea>
+      <div *ngIf="form.get('message')?.touched && form.get('message')?.invalid" style="color: red; font-size: 0.9rem;">
+        Message is required.
+      </div>
+    </div>
+
+    <button type="submit" style="padding: 0.6rem 1rem;">Submit</button>
+    <p *ngIf="message" style="margin-top: 1rem; color: #0a7f2e;">{{ message }}</p>
+  </form>
+</div>

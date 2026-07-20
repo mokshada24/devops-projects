@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const environment = {\n  production: false,\n  apiUrl: 'https://rx6y5wd8i9.execute-api.us-east-1.amazonaws.com/prod/submit'\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
