@@ -30,3 +30,37 @@ This project is a starter template for a full-stack app with:
 - Configure these environment variables for the backend:
   - AWS_REGION
   - LAMBDA_FUNCTION_NAME
+
+## GitHub Actions CI/CD
+
+This repository includes 3 workflows in `.github/workflows/`:
+
+- `ci.yml`: Runs on push/PR to `main`
+   - Builds Angular frontend
+   - Runs `terraform fmt -check` and `terraform validate`
+- `deploy-infra.yml`: Deploys Terraform to AWS on push to `main` when `terraform/**` or `lambda/**` changes (or manual run)
+- `deploy-frontend.yml`: Builds Angular and deploys to GitHub Pages on push to `main` when `frontend/**` changes (or manual run)
+
+### Required GitHub Secrets
+
+Add these repository secrets in GitHub:
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+
+Path: `Repo -> Settings -> Secrets and variables -> Actions -> New repository secret`
+
+### Enable GitHub Pages
+
+1. Open `Repo -> Settings -> Pages`
+2. Under Build and deployment, choose Source: `GitHub Actions`
+
+After the first successful `deploy-frontend.yml` run, your site URL will be available in the workflow output.
+
+### Important
+
+`deploy-frontend.yml` currently uses:
+
+- `--base-href /devops-projects/`
+
+If your repository name changes, update this value to match your repo path.
