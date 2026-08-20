@@ -15,6 +15,7 @@ permissions:
 jobs:
   terraform-apply:
     name: Terraform Apply to AWS
+    if: ${{ false }}
     runs-on: ubuntu-latest
     defaults:
       run:

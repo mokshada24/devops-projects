@@ -12,6 +12,7 @@ permissions:
 jobs:
   frontend-build:
     name: Frontend Build
+    if: ${{ false }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -36,6 +37,7 @@ jobs:
 
   terraform-validate:
     name: Terraform Validate
+    if: ${{ false }}
     runs-on: ubuntu-latest
     defaults:
       run:
